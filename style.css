@@ -1510,3 +1510,32 @@ dialog select {background:#050608;color:#f7f8f0;border-color:#7aaace}
       url(assets/grain.png);
   }
 }
+
+.hero-artwork {
+  position:absolute;
+  inset:0;
+  z-index:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 43%;
+  filter:grayscale(1) contrast(1.08) brightness(.76);
+  pointer-events:none;
+}
+.hero::before { display:none; }
+.hero::after {
+  background:
+    linear-gradient(90deg,#050608dc 0%,#0506089e 34%,#05060820 74%,#05060848 100%),
+    linear-gradient(0deg,#050608 0%,#0506088a 16%,transparent 54%),
+    url(assets/grain.png);
+  opacity:.78;
+}
+@media(max-width:700px) {
+  .hero-artwork { object-position:59% center; }
+  .hero::after {
+    background:
+      linear-gradient(90deg,#050608db 0%,#05060880 60%,#05060824),
+      linear-gradient(0deg,#050608 0%,#05060880 20%,transparent 67%),
+      url(assets/grain.png);
+  }
+}
