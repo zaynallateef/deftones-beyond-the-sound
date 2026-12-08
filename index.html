@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#10110f" />
+    <meta
+      name="description"
+      content="Explore the Deftones discography through original album artwork, listening notes, and handpicked tracks. An independent fan archive."
+    />
+    <title>Deftones — Beyond the Sound</title>
+    <link rel="icon" href="assets/favicon.svg" />
+    <link
+      rel="preload"
+      href="assets/fonts/barlow-italic.woff"
+      as="font"
+      type="font/woff"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="albums.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#archive">Skip to discography</a>
+    <header class="top">
+      <div class="top-inner">
+        <a class="brand" href="#home" aria-label="Deftones home">deftones</a>
+        <nav aria-label="Main navigation">
+          <a href="#archive">Discography</a
+          ><button class="textbutton" data-about>About</button>
+        </nav>
+        <button class="room-button" data-room>
+          <span class="wave" aria-hidden="true"
+            ><i></i><i></i><i></i><i></i><i></i></span
+          >Listening room
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <div class="hero-photo"></div>
+        <div class="hero-shade"></div>
+        <div class="hero-inner">
+          <div class="eyebrow">
+            <span class="rule"></span>THE DEFTONES ARCHIVE
+          </div>
+          <h1 id="hero-title">
+            BEYOND THE<br /><em>SOUND<span>.</span></em>
+          </h1>
+          <p>
+            A listening guide to Deftones. Explore the records, the artwork, and
+            the space between the noise.
+          </p>
+          <div class="hero-actions">
+            <a class="primary" href="#archive"
+              ><span class="grid-icon" aria-hidden="true"></span>Explore
+              albums</a
+            >
+            <button class="outline" id="start">
+              <span class="tri" aria-hidden="true"></span>Start listening
+            </button>
+          </div>
+        </div>
+        <div class="photo-caption">
+          <span></span> LIVE AT ROCK IM PARK, 2022
+        </div>
+      </section>
+      <section
+        id="archive"
+        class="archive wrap"
+        aria-labelledby="archive-title"
+      >
+        <div class="eyebrow"><span class="rule"></span>ALBUM COLLECTION</div>
+        <div class="section-heading">
+          <h2 id="archive-title">THE DISCOGRAPHY<span>.</span></h2>
+          <div class="browse-controls">
+            <span id="count" class="meta"></span
+            ><button id="back" class="circle" aria-label="Previous albums">
+              <b class="chev prev"></b></button
+            ><button id="forward" class="circle" aria-label="Next albums">
+              <b class="chev"></b>
+            </button>
+          </div>
+        </div>
+        <div class="filterbar">
+          <button
+            class="filter active"
+            data-filter="Studio album"
+            aria-pressed="true"
+          >
+            Studio albums</button
+          ><button
+            class="filter"
+            data-filter="Companion release"
+            aria-pressed="false"
+          >
+            Companion releases
+          </button>
+        </div>
+        <div
+          id="shelf"
+          class="shelf"
+          aria-label="Browse album covers"
+          tabindex="0"
+        ></div>
+      </section>
+      <div id="chapters" aria-label="Album listening notes"></div>
+    </main>
+    <footer class="wrap">
+      <a class="brand" href="#home">deftones</a
+      ><span>Beyond the Sound · Independent fan archive</span
+      ><button class="textbutton" data-about>About &amp; credits</button>
+    </footer>
+    <dialog id="about">
+      <button class="close" aria-label="Close about dialog">×</button>
+      <div class="eyebrow"><span class="rule"></span>ABOUT</div>
+      <h2>BEYOND THE SOUND<span>.</span></h2>
+      <p>
+        An independent Deftones fan archive by Zain Allateef. Explore the ten
+        studio albums in release order, or switch to companion releases for
+        covers, rarities, and remixes.
+      </p>
+      <p>
+        Album artwork and song previews come from Apple Music. Each record links
+        to its catalog page and credits its rights holder.
+      </p>
+      <p>
+        Concert photograph by
+        <a
+          href="https://commons.wikimedia.org/wiki/File:Deftones_-_Rock_im_Park_2022_-_IMG_2974_-_7.jpg"
+          target="_blank"
+          rel="noreferrer"
+          >Fred Gasch (Mr. Rossi)</a
+        >, Rock im Park 2022. Resized, cropped, and tinted for display under
+        <a
+          href="https://creativecommons.org/licenses/by-sa/4.0/"
+          target="_blank"
+          rel="noreferrer"
+          >CC BY-SA 4.0</a
+        >.
+      </p>
+      <a
+        class="external"
+        href="https://www.deftones.com/"
+        target="_blank"
+        rel="noreferrer"
+        >Official Deftones website ↗</a
+      >
+    </dialog>
+    <dialog id="room">
+      <button class="close" aria-label="Close listening room">×</button>
+      <div class="eyebrow"><span class="rule"></span>AUDIO PLAYER</div>
+      <h2>LISTENING ROOM<span>.</span></h2>
+      <label class="meta" for="room-album">CHOOSE A RELEASE</label
+      ><select id="room-album"></select>
+      <div id="room-tracks"></div>
+    </dialog>
+    <aside id="dock" hidden aria-label="Song preview player">
+      <div class="dock-inner">
+        <img id="dock-cover" alt="" width="46" height="46" />
+        <div class="track-info">
+          <strong id="dock-title"></strong><small id="dock-album"></small>
+        </div>
+        <button
+          class="transport"
+          id="previous-song"
+          aria-label="Previous preview"
+        >
+          ❮</button
+        ><button id="play" class="play" aria-label="Play preview">
+          <span class="tri"></span></button
+        ><button class="transport" id="next-song" aria-label="Next preview">
+          ❯
+        </button>
+        <span id="elapsed" class="meta">0:00</span
+        ><input
+          id="seek"
+          type="range"
+          aria-label="Preview position"
+          min="0"
+          max="100"
+          step="0.1"
+          value="0"
+          disabled
+        />
+        <a
+          id="full-track"
+          class="external"
+          href="https://music.apple.com/"
+          target="_blank"
+          rel="noreferrer"
+          >Apple Music ↗</a
+        ><button id="stop" class="stop" aria-label="Close player">×</button>
+      </div>
+      <span id="audio-status" role="status"></span>
+    </aside>
+    <audio id="audio" preload="none"></audio
+    ><noscript
+      ><p>
+        Enable JavaScript to browse the album collection and play song previews.
+      </p></noscript
+    >
+  </body>
+</html>
