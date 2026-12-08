@@ -62,7 +62,7 @@ function chapter(album) {
         <div class="story-body">${paragraphs}</div>
         <aside class="listening-note"><h4>Listening notes</h4><p>${album.description}</p></aside>
         <details class="source-note"><summary>Story sources</summary><div>${sources}</div></details>
-        <a class="album-link back-index" href="#archive">Back to the record index</a>
+        <a class="album-link back-index" href="#archive">Back to the records</a>
       </article>
     </div></section>`;
 }
@@ -193,7 +193,7 @@ function roomTracks() {
 
 chooser.replaceChildren(
   ...albums.map(
-    (album) => new Option(album.year + " — " + album.title, album.slug),
+    (album) => new Option(album.year + "  |  " + album.title, album.slug),
   ),
 );
 chooser.addEventListener("change", roomTracks);

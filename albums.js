@@ -4,7 +4,7 @@ const albums = [
     slug: "adrenaline",
     title: "Adrenaline",
     year: 1995,
-    color: "#ef986e",
+    color: "#e87f24",
     description:
       "On their Sacramento debut, Deftones make silence part of the riff. Follow the little gaps in “Bored” and hear how much harder the whole band lands when it comes back in.",
     tracks: ["Bored", "7 Words", "Engine No. 9"],
@@ -67,7 +67,7 @@ const albums = [
     slug: "around-the-fur",
     title: "Around the Fur",
     year: 1997,
-    color: "#ff775f",
+    color: "#ffc81e",
     description:
       "“My Own Summer” starts with two drum hits and a guitar figure you can hum. The same band that makes that groove feel claustrophobic opens it right up on “Be Quiet and Drive,” where one repeating chord shape feels like a highway.",
     tracks: [
@@ -132,7 +132,7 @@ const albums = [
     slug: "white-pony",
     title: "White Pony",
     year: 2000,
-    color: "#cccbd8",
+    color: "#7aaace",
     description:
       "Listen to the drum pattern at the start of “Digital Bath.” It stays crisp and startlingly close while the guitar and voice seem to hang far behind it. That play with distance gives even the heaviest moments on White Pony room to breathe.",
     tracks: ["Digital Bath", "Passenger", "Change (In the House of Flies)"],
@@ -191,7 +191,7 @@ const albums = [
     slug: "deftones",
     title: "Deftones",
     year: 2003,
-    color: "#e580a1",
+    color: "#9cd5ff",
     description:
       "The first chords of “Hexagram” ring brightly against a voice already at breaking point. On “Minerva,” sheets of sustained guitar wrap around a remarkably simple melody. Hear how the same density can feel punishing in one song and tender in the next.",
     tracks: ["Hexagram", "Minerva", "Bloody Cape"],
@@ -258,7 +258,7 @@ const albums = [
     slug: "saturday-night-wrist",
     title: "Saturday Night Wrist",
     year: 2006,
-    color: "#95cbb8",
+    color: "#73a5ca",
     description:
       "Follow the bass as it curls underneath “Cherry Waves.” The drums hold their ground while the melody keeps rising. Elsewhere, sudden turns and electronic detours make the album feel like a sequence of dreams interrupted mid-scene.",
     tracks: ["Hole In the Earth", "Cherry Waves", "Kimdracula"],
@@ -324,7 +324,7 @@ const albums = [
     slug: "diamond-eyes",
     title: "Diamond Eyes",
     year: 2010,
-    color: "#a6bce7",
+    color: "#e87f24",
     description:
       "The stop-start guitars in “Rocket Skates” and the glassy opening of “Sextape” sound worlds apart. Listen to the drums in both: their patient, physical pulse holds the record together even as the guitar tone changes completely.",
     tracks: ["Diamond Eyes", "Rocket Skates", "Sextape"],
@@ -385,7 +385,7 @@ const albums = [
     slug: "koi-no-yokan",
     title: "Koi No Yokan",
     year: 2012,
-    color: "#91b4ab",
+    color: "#ffc81e",
     description:
       "“Swerve City” drops you straight into a bouncing riff. By “Rosemary,” the band lets a clean guitar figure hang in the air before the low end arrives. Those long approaches make the record’s loudest passages feel earned.",
     tracks: ["Swerve City", "Entombed", "Rosemary"],
@@ -448,7 +448,7 @@ const albums = [
     slug: "gore",
     title: "Gore",
     year: 2016,
-    color: "#ffadc1",
+    color: "#7aaace",
     description:
       "The opening guitar of “Prayers/Triangles” ripples against a steady beat before the chorus breaks open. Follow that brighter, wirier guitar sound through the album to Jerry Cantrell’s unhurried solo on “Phantom Bride.”",
     tracks: [
@@ -519,7 +519,7 @@ const albums = [
     slug: "ohms",
     title: "Ohms",
     year: 2020,
-    color: "#c2c7c5",
+    color: "#9cd5ff",
     description:
       "“Genesis” draws you in with a hovering synth before the guitar cuts across it. The electronics keep changing the air around the riffs, especially at the end of “Pompeji,” where the band gives way to gulls and a long synthesizer passage.",
     tracks: ["Genesis", "Pompeji", "Ohms"],
@@ -582,7 +582,7 @@ const albums = [
     slug: "private-music",
     title: "private music",
     year: 2025,
-    color: "#b5d680",
+    color: "#73a5ca",
     description:
       "The riff on “my mind is a mountain” keeps tugging against the beat. Move from there to the long vocal lines of “i think about you all the time” and the rush of “milk of the madonna” to hear how differently the band uses that tension.",
     tracks: [
@@ -650,7 +650,7 @@ const albums = [
     slug: "b-sides-and-rarities",
     title: "B-Sides & Rarities",
     year: 2005,
-    color: "#e5d4a1",
+    color: "#ffc81e",
     description:
       "A look at what was happening between studio albums: covers, stray recordings and acoustic rearrangements share the same shelf. Try the acoustic “Be Quiet and Drive” after the original and listen for what becomes of the melody once the electric guitars drop away.",
     tracks: [
@@ -716,7 +716,7 @@ const albums = [
     slug: "covers",
     title: "Covers",
     year: 2011,
-    color: "#cfbf8d",
+    color: "#7aaace",
     description:
       "This collection follows the band’s record shelves from the Cars to Sade to the instrumental “Sleep Walk.” Play “Drive” beside “No Ordinary Love” and listen for how Moreno keeps a borrowed melody recognizable while the band changes the atmosphere around it.",
     tracks: ["Drive", "No Ordinary Love", "Sleep Walk"],
@@ -776,7 +776,7 @@ const albums = [
     slug: "black-stallion",
     title: "Black Stallion",
     year: 2020,
-    color: "#afb0cd",
+    color: "#9cd5ff",
     description:
       "Released with the twentieth-anniversary edition of White Pony, Black Stallion gives each original track to a different remixer. Compare DJ Shadow’s “Digital Bath” with Robert Smith’s “Teenager,” then hear Mike Shinoda rebuild the pulse of “Passenger.”",
     tracks: [
