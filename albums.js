@@ -1,4 +1,4 @@
-// Release data and stream-only previews from the US Apple Music catalog.
+// Song previews stream from the Apple Music catalog. Edition and source credits accompany each release.
 const albums = [
   {
     slug: "adrenaline",
@@ -43,6 +43,25 @@ const albums = [
     artistUrl: "https://music.apple.com/us/artist/deftones/1092903",
     credit: "℗ 1995 Maverick Recording Company",
     kind: "Studio album",
+    story: {
+      headline: "A four-song demo leaves Sacramento",
+      paragraphs: [
+        "Before there was an album, there was a four-song demo that Deftones’ manager carried around. Guitarist Stephen Carpenter told HITS in 1996 that a record deal had hardly figured in the band’s plans. By then, the Sacramento four-piece had made its Maverick debut with Terry Date, the producer whose work with Pantera they admired.",
+        "Moreno later recalled asking Date for a raw sound. The conversation left its mark on the record. Put on “Bored” and hear how little separates its opening riff from the first breath at the microphone.",
+      ],
+      sources: [
+        {
+          title: "HITS · Stephen Carpenter interview",
+          url: "https://www.worldradiohistory.com/Archive-All-Music/Hits/90s/1996/Hits-1996-06-03.pdf#page=64",
+        },
+        {
+          title: "Revolver · The early Terry Date sessions",
+          url: "https://www.revolvermag.com/music/deftones-wild-times-youthful-confidence-behind-classic-around-fur",
+        },
+      ],
+    },
+    artworkReference: "https://music.apple.com/us/album/adrenaline/1099840917",
+    coverEdition: "Official digital sleeve",
   },
   {
     slug: "around-the-fur",
@@ -92,6 +111,22 @@ const albums = [
     artistUrl: "https://music.apple.com/us/artist/deftones/1092903",
     credit: "℗ 1997 Maverick Recording Company",
     kind: "Studio album",
+    story: {
+      headline: "The riffs were waiting for Chi",
+      paragraphs: [
+        "In Sacramento, Chino Moreno, Stephen Carpenter and Abe Cunningham started writing at their rehearsal space while bassist Chi Cheng was living in San Diego and considering a career in teaching. For much of that stretch, Moreno recalled, the three sounds in the room were guitar, drums and voice.",
+        "Cheng rejoined them for the Seattle sessions with Terry Date. Try following his bass through “My Own Summer (Shove It).” When the guitar backs off under the vocal, Cheng keeps the song moving with a line you can hum on its own.",
+      ],
+      sources: [
+        {
+          title: "Revolver · The making of Around the Fur",
+          url: "https://www.revolvermag.com/music/deftones-wild-times-youthful-confidence-behind-classic-around-fur",
+        },
+      ],
+    },
+    artworkReference:
+      "https://music.apple.com/us/album/around-the-fur/1099843198",
+    coverEdition: "Official digital sleeve",
   },
   {
     slug: "white-pony",
@@ -132,10 +167,25 @@ const albums = [
     embedUrl: "https://embed.music.apple.com/us/album/white-pony/1099848709",
     cover: "artwork/white-pony.jpg",
     coverSource:
-      "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/96/51/57/96515710-cf91-0663-6f5a-942acf6ea31b/093624919797.jpg/600x600bb.jpg",
+      "https://upload.wikimedia.org/wikipedia/en/1/16/Deftones_-_White_Pony-greycoverart.jpg",
     artistUrl: "https://music.apple.com/us/artist/deftones/1092903",
     credit: "℗ 2000 Maverick Recording Company",
     kind: "Studio album",
+    story: {
+      headline: "Two guitars and a Tony Hawk habit",
+      paragraphs: [
+        "Chino Moreno picked up a guitar alongside Stephen Carpenter, and the pair had to learn how to share the space. Moreno remembers writing about half the record in the studio. Producer Terry Date remembers how much studio time the band spent playing Tony Hawk’s Pro Skater on the lounge television.",
+        "When Moreno finally stepped up to sing “Feiticeira,” he pictured the scene from inside the trunk of a car. It’s a useful way into White Pony. Listen to how often the voice puts you somewhere before it tells you what’s happening.",
+      ],
+      sources: [
+        {
+          title: "The Ringer · An oral history of White Pony",
+          url: "https://www.theringer.com/2020/06/17/music/oral-history-deftones-white-pony-20th-anniversary",
+        },
+      ],
+    },
+    artworkReference: "https://frankmaddocks.com/deftones-white-pony",
+    coverEdition: "Original grey cover · 2000",
   },
   {
     slug: "deftones",
@@ -180,6 +230,29 @@ const albums = [
     artistUrl: "https://music.apple.com/us/artist/deftones/1092903",
     credit: "℗ 2003 Maverick Recording Company",
     kind: "Studio album",
+    story: {
+      headline: "The record almost called Lovers",
+      paragraphs: [
+        "Chino Moreno wanted to call the fourth album Lovers. It came out with the band’s name on the sleeve, though you can hear what he had in mind on “Minerva.” In a 2003 interview, he traced the song’s feeling to everyday encounters with beauty, including the simple experience of hearing someone sing.",
+        "Stephen Carpenter was tuning his seven-string guitar down to G-sharp for these sessions. Against that low register, Moreno’s rising vocal makes “Minerva” feel almost weightless. The opening screams on “Hexagram” show how differently that same band could use the room.",
+      ],
+      sources: [
+        {
+          title: "Revolver · Moreno on naming the album",
+          url: "https://www.revolvermag.com/feature/deftones-on-private-music-dia-de-los-deftones-and-surprising-sources-of-inspiration/",
+        },
+        {
+          title: "Chicago Sun-Times · Moreno on Minerva",
+          url: "https://www.jimdero.com/News2003/July25Deftones.htm",
+        },
+        {
+          title: "Premium Guitar · Stephen Carpenter on tuning",
+          url: "https://www.media.wmg-is.com/media/portal/media/cms/docs/201610/deftones--premium-guitar--march-2016_1476297099129.pdf#page=2",
+        },
+      ],
+    },
+    artworkReference: "https://music.apple.com/us/album/deftones/1099847180",
+    coverEdition: "Official digital sleeve",
   },
   {
     slug: "saturday-night-wrist",
@@ -226,6 +299,26 @@ const albums = [
     artistUrl: "https://music.apple.com/us/artist/deftones/1092903",
     credit: "℗ 2006 Maverick Recording Company",
     kind: "Studio album",
+    story: {
+      headline: "An unfinished record waits for its voice",
+      paragraphs: [
+        "For months, the band had music waiting for words. While making Saturday Night Wrist with producer Bob Ezrin, Chino Moreno went on tour with Team Sleep. The others were left wondering when he would come back to finish the songs. Shaun Lopez eventually helped produce the vocals.",
+        "That troubled timetable makes the patience of “Cherry Waves” all the more striking. Listen to Chi Cheng’s winding bass line under the first verse. The singing seems to float away from the drums while his bass quietly keeps the two within reach.",
+      ],
+      sources: [
+        {
+          title: "Revolver · The making of Saturday Night Wrist",
+          url: "https://www.revolvermag.com/music/deftones-saturday-night-wrist-story-behind-album-nearly-broke-band",
+        },
+        {
+          title: "Qobuz · Recording credits",
+          url: "https://www.qobuz.com/us-en/album/saturday-night-wrist-deftones/0093624919773",
+        },
+      ],
+    },
+    artworkReference:
+      "https://music.apple.com/us/album/saturday-night-wrist-bonus-track-version/1099850829",
+    coverEdition: "Official digital sleeve",
   },
   {
     slug: "diamond-eyes",
@@ -270,6 +363,23 @@ const albums = [
     artistUrl: "https://music.apple.com/us/artist/deftones/1092903",
     credit: "℗ 2010 Reprise Records",
     kind: "Studio album",
+    story: {
+      headline: "It started with “Royal”",
+      paragraphs: [
+        "After bassist Chi Cheng was seriously injured in a 2008 car crash, work on Eros stopped. Months later, the band met at its West Sacramento rehearsal space with their friend Sergio Vega of Quicksand. Frank Delgado remembered that nobody came in with a plan. They wanted to play together again.",
+        "That rehearsal produced “Royal,” the second track on Diamond Eyes. More songs came quickly in Southern California. Knowing which one came first gives the album a different starting point. You can picture a room full of friends finding their way through a new piece of music.",
+      ],
+      sources: [
+        {
+          title:
+            "Sactown Magazine · Frank Delgado remembers the first rehearsal",
+          url: "https://www.sactownmag.com/qa-deftones-frank-delgado/",
+        },
+      ],
+    },
+    artworkReference:
+      "https://music.apple.com/us/album/diamond-eyes/1099844360",
+    coverEdition: "Official digital sleeve",
   },
   {
     slug: "koi-no-yokan",
@@ -314,6 +424,25 @@ const albums = [
     artistUrl: "https://music.apple.com/us/artist/deftones/1092903",
     credit: "℗ 2012 Reprise Records",
     kind: "Studio album",
+    story: {
+      headline: "A guitar tone becomes a song",
+      paragraphs: [
+        "For the follow-up to Diamond Eyes, Stephen Carpenter had a fresh box of sounds to explore. He spent months with the presets on his Axe-Fx guitar processor as the band began writing. With bassist Sergio Vega also experimenting with processed tones, a sound itself could give the musicians somewhere to start.",
+        "“Rosemary” shows how much mileage they could get from a single texture. A clean, wavering guitar opens the song. By the time the heavier instruments arrive, that small opening figure has changed how you hear their weight.",
+      ],
+      sources: [
+        {
+          title: "Electronic Musician · Inside the Koi No Yokan sessions",
+          url: "https://www.worldradiohistory.com/Archive-All-Music/Electronic-Musician/2013/Electronic-Musician-2013-02.pdf#page=24",
+        },
+        {
+          title: "Guitar World · Stephen Carpenter on the sessions",
+          url: "https://www.guitarworld.com/features/interview-deftones-their-new-album-koi-yo-nokan",
+        },
+      ],
+    },
+    artworkReference: "https://music.apple.com/us/album/koi-no-yokan/567302377",
+    coverEdition: "Official digital sleeve",
   },
   {
     slug: "gore",
@@ -362,6 +491,29 @@ const albums = [
     artistUrl: "https://music.apple.com/us/artist/deftones/1092903",
     credit: "℗ 2016 Reprise Records",
     kind: "Studio album",
+    story: {
+      headline: "An empty space for Jerry Cantrell",
+      paragraphs: [
+        "“Phantom Bride” was already written when Deftones started talking about a guitar solo. Lengthy lead breaks were unusual for them. Chino Moreno asked Jerry Cantrell of Alice in Chains to fill the space, and his measured bends became one of the clearest signatures on Gore.",
+        "The album was made with Matt Hyde, who had engineered Koi No Yokan. Listen to Cantrell’s entrance near the end of the record. He lets notes hang over the chord changes, giving the band’s thick rhythm guitars a second melody to play against.",
+      ],
+      sources: [
+        {
+          title: "The Independent · Chino Moreno on Gore",
+          url: "https://www.the-independent.com/arts-entertainment/music/features/deftones-interview-with-chino-moreno-we-re-expanding-our-sound-we-re-not-making-adrenaline-or-white-pony-again-a6974046.html",
+        },
+        {
+          title: "Theprp · Moreno on writing Phantom Bride",
+          url: "https://www.theprp.com/2016/02/16/news/deftones-chino-moreno-discusses-new-songs-from-gore-details-his-writing-process/",
+        },
+        {
+          title: "SPIN · Moreno on working with Matt Hyde",
+          url: "https://www.spinmagazine.com/2020/09/deftones-chino-moreno-ohms-interview/",
+        },
+      ],
+    },
+    artworkReference: "https://music.apple.com/us/album/gore/1078767494",
+    coverEdition: "Official digital sleeve",
   },
   {
     slug: "ohms",
@@ -406,6 +558,25 @@ const albums = [
     artistUrl: "https://music.apple.com/us/artist/deftones/1092903",
     credit: "℗ 2020 Reprise Records",
     kind: "Studio album",
+    story: {
+      headline: "How the gulls got onto “Pompeji”",
+      paragraphs: [
+        "Terry Date was back behind the desk for his first released Deftones album since 2003. The band began at Los Angeles’ Henson studios, then continued at Date’s place in Seattle. One sound on the finished record came from well outside either room.",
+        "After “Pompeji” was written, Chino Moreno went looking for seagulls. He picked passages from a twelve-minute recording of the birds. Stay through the last vocal and you can hear the calls gathering around the synthesizer as the band recedes.",
+      ],
+      sources: [
+        {
+          title: "Kerrang! · Terry Date on recording Ohms",
+          url: "https://www.kerrang.com/how-terry-date-captured-the-magic-of-deftones-on-ohms",
+        },
+        {
+          title: "Kerrang! · The birds on Pompeji",
+          url: "https://www.kerrang.com/theres-a-song-on-the-new-deftones-album-that-has-seagulls-on-it",
+        },
+      ],
+    },
+    artworkReference: "https://music.apple.com/us/album/ohms/1528075495",
+    coverEdition: "Official digital sleeve",
   },
   {
     slug: "private-music",
@@ -454,6 +625,26 @@ const albums = [
     artistUrl: "https://music.apple.com/us/artist/deftones/1092903",
     credit: "℗ 2025 Reprise Records",
     kind: "Studio album",
+    story: {
+      headline: "The tenth record crosses three towns",
+      paragraphs: [
+        "Deftones moved between Malibu, Joshua Tree and Nashville to make their tenth studio album. They co-produced it with Nick Raskulinecz, bringing him back for a third collaboration after Diamond Eyes and Koi No Yokan. Fred Sablan joined the recorded lineup on bass.",
+        "Its eleven tracks leave room for sharply different voices from Chino Moreno. Try the clipped phrases against the lurching riff of “my mind is a mountain,” then the long vowels in “i think about you all the time.” The distance between those two performances is part of the record’s story.",
+      ],
+      sources: [
+        {
+          title: "Warner Records · Album announcement and recording locations",
+          url: "https://press.warnerrecords.com/sites/g/files/g2000014901/files/2025-07/Deftones.pdf",
+        },
+        {
+          title: "Warner Records · Release notes and lineup",
+          url: "https://press.warnerrecords.com/sites/g/files/g2000014901/files/2025-08/DEFTONES-%20PRIVATE%20MUSIC%20OUT%20NOW%20%281%29.pdf",
+        },
+      ],
+    },
+    artworkReference:
+      "https://music.apple.com/us/album/private-music/1825435148",
+    coverEdition: "Official digital sleeve",
   },
   {
     slug: "b-sides-and-rarities",
@@ -504,6 +695,22 @@ const albums = [
     artistUrl: "https://music.apple.com/us/artist/deftones/1092903",
     credit: "℗ 2005 Maverick Recording Company",
     kind: "Companion release",
+    story: {
+      headline: "Five sets of liner notes",
+      paragraphs: [
+        "In 2005 the five members of Deftones went through their B-sides, covers and alternate takes and chose fourteen tracks. Each musician contributed to the track-by-track notes. The original package paired the CD with a DVD of videos and footage from the band’s early years.",
+        "There’s a small listening experiment tucked into the running order. Play the acoustic “Digital Bath,” then go back to White Pony. The change in instrumentation brings out the shape of a vocal melody that the full-band production can almost hide.",
+      ],
+      sources: [
+        {
+          title: "Blabbermouth · The original CD/DVD and liner notes",
+          url: "https://blabbermouth.net/news/deftones-b-sides-rarities-due-in-october",
+        },
+      ],
+    },
+    artworkReference:
+      "https://music.apple.com/us/album/b-sides-rarities-bonus-track-version/339542329",
+    coverEdition: "Official digital sleeve",
   },
   {
     slug: "covers",
@@ -548,6 +755,22 @@ const albums = [
     artistUrl: "https://music.apple.com/us/artist/deftones/1092903",
     credit: "℗ 2011 Reprise Records",
     kind: "Companion release",
+    story: {
+      headline: "What was in the band’s record bag?",
+      paragraphs: [
+        "For Record Store Day in 2011, Deftones gathered eleven covers on vinyl. Most had already surfaced as B-sides or digital bonuses. The new running order tells its own story, moving straight from the Cars’ “Drive” into Drive Like Jehu’s “Caress” on side one.",
+        "Flip the record and Japan, Duran Duran and the Cure all turn up before Santo & Johnny’s “Sleep Walk” closes it. The sequence makes a good map of the band’s ears, from angular guitars and electronic pop to a melody that can carry a song without a singer.",
+      ],
+      sources: [
+        {
+          title:
+            "Blabbermouth · Record Store Day pressing and original track listing",
+          url: "https://blabbermouth.net/news/deftones-covers-vinyl-collection-detailed",
+        },
+      ],
+    },
+    artworkReference: "https://frankmaddocks.com/deftones-archive",
+    coverEdition: "Official digital sleeve",
   },
   {
     slug: "black-stallion",
@@ -594,9 +817,28 @@ const albums = [
       "https://embed.music.apple.com/us/album/white-pony-20th-anniversary-deluxe-edition/1537631309",
     cover: "artwork/black-stallion.jpg",
     coverSource:
-      "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/f2/74/8c/f2748c3d-ca8c-75ac-f9fc-32f333aed8bd/093624893097.jpg/600x600bb.jpg",
+      "https://images.squarespace-cdn.com/content/v1/5147d98fe4b0e61bb0ab60ec/1646950738695-F4SQXUMUTPW5W6NATSST/VINYL+slip_PACKAGE+ALL+2.jpg",
     artistUrl: "https://music.apple.com/us/artist/deftones/1092903",
     credit: "℗ 2020 Reprise Records.",
     kind: "Companion release",
+    story: {
+      headline: "A twenty-year wait for DJ Shadow",
+      paragraphs: [
+        "Frank Delgado remembers approaching DJ Shadow about remixing White Pony before Deftones had even written the album. They already had a title in mind. Two decades later, the anniversary edition finally brought Black Stallion into the world, with a different artist taking each song.",
+        "Shadow got “Digital Bath.” The Cure’s Robert Smith took “Teenager” and slipped his own voice into the mix. Put either version beside the 2000 recording and listen for the moment you recognize the song through somebody else’s sense of rhythm and space.",
+      ],
+      sources: [
+        {
+          title: "NME · Black Stallion and the original remix plan",
+          url: "https://www.nme.com/reviews/album/deftones-black-stallion-review-white-pony-remix-2835037",
+        },
+        {
+          title: "Rolling Stone · Robert Smith’s Teenager remix",
+          url: "https://au.rollingstone.com/music/music-news/the-cure-robert-smith-deftones-teenager-remix-20416/",
+        },
+      ],
+    },
+    artworkReference: "https://frankmaddocks.com/deftones-white-pony-20",
+    coverEdition: "Remix LP sleeve · anniversary edition",
   },
 ];

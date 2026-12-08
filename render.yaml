@@ -1,0 +1,7 @@
+services:
+  - type: web
+    runtime: static
+    name: deftones-beyond-the-sound
+    branch: main
+    buildCommand: mkdir -p public && cp -R index.html albums.js app.js style.css artwork assets public/
+    staticPublishPath: ./public

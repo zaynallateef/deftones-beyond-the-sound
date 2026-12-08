@@ -39,12 +39,32 @@ function songRows(album) {
 }
 
 function chapter(album) {
-  return `<section class="chapter" id="${album.slug}" style="--tone:${album.color}" aria-labelledby="title-${album.slug}">
-    <div class="chapter-inner"><div class="chapter-visual"><img src="${album.cover}" alt="${album.title} album cover" width="600" height="600" loading="lazy"></div>
-    <div><div class="eyebrow"><span class="rule"></span>${album.kind.toUpperCase()} / ${album.year}</div><h2 id="title-${album.slug}">${album.title}</h2>
-    <p>${album.description}</p><div class="track-header meta">SELECTED TRACKS · PREVIEWS</div>${songRows(album)}
-    <div class="chapter-links"><a class="album-link" href="${album.appleUrl}" target="_blank" rel="noreferrer">Full album on Apple Music ↗</a>
-    <a href="#archive" class="album-link more">Album index</a></div><small class="credit">${album.credit}</small></div></div></section>`;
+  const sources = album.story.sources
+    .map(
+      (source) =>
+        `<a href="${source.url}" target="_blank" rel="noreferrer">${source.title}</a>`,
+    )
+    .join(" · ");
+  const paragraphs = album.story.paragraphs
+    .map((paragraph) => `<p>${paragraph}</p>`)
+    .join("");
+  return `<section class="chapter album-${album.slug}" id="${album.slug}" style="--tone:${album.color}" aria-labelledby="title-${album.slug}">
+    <div class="chapter-inner">
+      <div class="chapter-art-column"><figure class="album-plate">
+        <div class="chapter-visual sleeve-surface"><img src="${album.cover}" alt="${album.title} cover, ${album.coverEdition}" width="600" height="600" loading="lazy"></div>
+        <figcaption><span>${album.coverEdition}</span><a href="${album.artworkReference}" target="_blank" rel="noreferrer">Artwork source</a></figcaption>
+      </figure>
+      <div class="track-header meta">On the turntable <span>3 previews</span></div>${songRows(album)}
+      <div class="chapter-links"><a class="album-link" href="${album.appleUrl}" target="_blank" rel="noreferrer">Full album on Apple Music ↗</a></div>
+      <small class="credit">${album.credit}</small></div>
+      <article class="album-story"><div class="eyebrow"><span class="rule"></span>${album.kind} / ${album.year}</div>
+        <h2 id="title-${album.slug}">${album.title}</h2><h3>${album.story.headline}</h3>
+        <div class="story-body">${paragraphs}</div>
+        <aside class="listening-note"><h4>Listening notes</h4><p>${album.description}</p></aside>
+        <details class="source-note"><summary>Story sources</summary><div>${sources}</div></details>
+        <a class="album-link back-index" href="#archive">Back to the record index</a>
+      </article>
+    </div></section>`;
 }
 
 function updateShelfControls() {
@@ -65,7 +85,9 @@ function showCollection(kind) {
   shelf.innerHTML = records
     .map(
       (album) =>
-        `<a class="card" href="#${album.slug}" aria-label="Explore ${album.title}, ${album.year}"><div class="card-art"><img src="${album.cover}" alt="" width="600" height="600"></div><span class="meta">${album.year}</span><strong>${album.title}</strong></a>`,
+        `<a class="card album-${album.slug}" href="#${album.slug}" style="--tone:${album.color}" aria-label="Read the story of ${album.title}, ${album.year}">
+          <div class="card-art sleeve-surface"><span class="vinyl" aria-hidden="true"></span><img src="${album.cover}" alt="" width="600" height="600" decoding="async"><span class="card-tab" aria-hidden="true">Read story</span></div>
+          <div class="card-label"><strong>${album.title}</strong><span class="meta">${album.year}</span></div></a>`,
     )
     .join("");
   shelf.scrollLeft = 0;
