@@ -1539,3 +1539,19 @@ dialog select {background:#050608;color:#f7f8f0;border-color:#7aaace}
       url(assets/grain.png);
   }
 }
+
+/* Keep the owl masthead clean and smooth */
+.hero { background:#050608; }
+.hero::after {
+  background:
+    linear-gradient(90deg,#050608dc 0%,#0506089e 34%,#05060820 74%,#05060848 100%),
+    linear-gradient(0deg,#050608 0%,#0506088a 16%,transparent 54%);
+  opacity:1;
+}
+@media(max-width:700px) {
+  .hero::after {
+    background:
+      linear-gradient(90deg,#050608db 0%,#05060880 60%,#05060824),
+      linear-gradient(0deg,#050608 0%,#05060880 20%,transparent 67%);
+  }
+}
