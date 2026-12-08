@@ -1555,3 +1555,56 @@ dialog select {background:#050608;color:#f7f8f0;border-color:#7aaace}
       linear-gradient(0deg,#050608 0%,#05060880 20%,transparent 67%);
   }
 }
+
+/* Shared moving footage, graded to the visual palette of each release. */
+.sleeve-surface .album-motion {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .3;
+  filter: var(--motion-grade, saturate(.9) contrast(1.2) brightness(.68));
+  mix-blend-mode: screen;
+  pointer-events: none;
+  transition: opacity .45s ease, filter .45s ease;
+}
+.sleeve-surface::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: var(--motion-tint, #355872);
+  opacity: .42;
+  mix-blend-mode: color;
+  pointer-events: none;
+  transition: opacity .4s ease;
+}
+.card-art .vinyl { z-index: 1; }
+.card-art img,
+.chapter-visual img { z-index: 2; position: relative; }
+.card-tab { z-index: 3; }
+.card:is(:hover, :focus-visible) .album-motion,
+.chapter.in-view .album-motion { opacity: .72; }
+.card:is(:hover, :focus-visible) .sleeve-surface::after,
+.chapter.in-view .sleeve-surface::after { opacity: .62; }
+
+.album-adrenaline .sleeve-surface { --motion-tint:#e87f24; --motion-grade:sepia(.75) saturate(1.7) contrast(1.25) brightness(.62); }
+.album-around-the-fur .sleeve-surface { --motion-tint:#ad5131; --motion-grade:sepia(.58) saturate(1.6) contrast(1.25) brightness(.65); }
+.album-white-pony .sleeve-surface { --motion-tint:#b8c9d0; --motion-grade:grayscale(1) contrast(1.35) brightness(.72); }
+.album-deftones .sleeve-surface { --motion-tint:#b94b68; --motion-grade:sepia(.2) hue-rotate(310deg) saturate(1.45) contrast(1.2) brightness(.68); }
+.album-saturday-night-wrist .sleeve-surface { --motion-tint:#84927b; --motion-grade:hue-rotate(95deg) saturate(.82) contrast(1.25) brightness(.7); }
+.album-diamond-eyes .sleeve-surface { --motion-tint:#7aaace; --motion-grade:hue-rotate(165deg) saturate(1.55) contrast(1.25) brightness(.67); }
+.album-koi-no-yokan .sleeve-surface { --motion-tint:#a35c76; --motion-grade:hue-rotate(285deg) saturate(1.25) contrast(1.2) brightness(.65); }
+.album-gore .sleeve-surface { --motion-tint:#d08d9a; --motion-grade:hue-rotate(305deg) saturate(1.1) contrast(1.12) brightness(.76); }
+.album-ohms .sleeve-surface { --motion-tint:#cf4650; --motion-grade:hue-rotate(345deg) saturate(1.9) contrast(1.35) brightness(.62); }
+.album-private-music .sleeve-surface { --motion-tint:#95a84e; --motion-grade:hue-rotate(65deg) saturate(1.3) contrast(1.2) brightness(.65); }
+.album-b-sides-and-rarities .sleeve-surface { --motion-tint:#5d918a; --motion-grade:hue-rotate(145deg) saturate(1.2) contrast(1.2) brightness(.66); }
+.album-covers .sleeve-surface { --motion-tint:#b58a4d; --motion-grade:sepia(.62) saturate(1.3) contrast(1.2) brightness(.7); }
+.album-black-stallion .sleeve-surface { --motion-tint:#a6aaa5; --motion-grade:grayscale(1) contrast(1.4) brightness(.64); }
+
+@media (prefers-reduced-motion: reduce) {
+  .sleeve-surface .album-motion { display:none; }
+}

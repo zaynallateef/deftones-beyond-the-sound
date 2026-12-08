@@ -25,6 +25,18 @@ const listenObserver = new IntersectionObserver((entries) => {
   for (const entry of entries)
     entry.target.classList.toggle("in-view", entry.isIntersecting);
 });
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const motionObserver = new IntersectionObserver((entries) => {
+  for (const entry of entries) {
+    const video = entry.target.querySelector(".album-motion");
+    if (!video) continue;
+    if (entry.isIntersecting && !prefersReducedMotion.matches) {
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  }
+}, { rootMargin: "80px 0px", threshold: 0.02 });
 
 function songRows(album) {
   return album.songs
@@ -51,7 +63,7 @@ function chapter(album) {
   return `<section class="chapter album-${album.slug}" id="${album.slug}" style="--tone:${album.color}" aria-labelledby="title-${album.slug}">
     <div class="chapter-inner">
       <div class="chapter-art-column"><figure class="album-plate">
-        <div class="chapter-visual sleeve-surface"><img src="${album.cover}" alt="${album.title} cover, ${album.coverEdition}" width="600" height="600" loading="lazy"></div>
+        <div class="chapter-visual sleeve-surface"><video class="album-motion" muted loop playsinline preload="none" aria-hidden="true"><source src="assets/album-motion.mp4" type="video/mp4"></video><img src="${album.cover}" alt="${album.title} cover, ${album.coverEdition}" width="600" height="600" loading="lazy"></div>
         <figcaption><span>${album.coverEdition}</span><a href="${album.artworkReference}" target="_blank" rel="noreferrer">Artwork source</a></figcaption>
       </figure>
       <div class="track-header meta">On the turntable <span>3 previews</span></div>${songRows(album)}
@@ -86,13 +98,17 @@ function showCollection(kind) {
     .map(
       (album) =>
         `<a class="card album-${album.slug}" href="#${album.slug}" style="--tone:${album.color}" aria-label="Read the story of ${album.title}, ${album.year}">
-          <div class="card-art sleeve-surface"><span class="vinyl" aria-hidden="true"></span><img src="${album.cover}" alt="" width="600" height="600" decoding="async"><span class="card-tab" aria-hidden="true">Read story</span></div>
+          <div class="card-art sleeve-surface"><video class="album-motion" muted loop playsinline preload="none" aria-hidden="true"><source src="assets/album-motion.mp4" type="video/mp4"></video><span class="vinyl" aria-hidden="true"></span><img src="${album.cover}" alt="" width="600" height="600" decoding="async"><span class="card-tab" aria-hidden="true">Read story</span></div>
           <div class="card-label"><strong>${album.title}</strong><span class="meta">${album.year}</span></div></a>`,
     )
     .join("");
   shelf.scrollLeft = 0;
   listenObserver.disconnect();
+  motionObserver.disconnect();
   chapters.innerHTML = records.map(chapter).join("");
+  document.querySelectorAll(".sleeve-surface").forEach((surface) =>
+    motionObserver.observe(surface),
+  );
   chapters
     .querySelectorAll(".chapter")
     .forEach((section) => listenObserver.observe(section));
