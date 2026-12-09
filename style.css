@@ -1507,7 +1507,8 @@ dialog select {background:#050608;color:#f7f8f0;border-color:#7aaace}
   .edition-line { gap: 12px; padding-block: 9px; }
   .edition-line > span:first-child { max-width: 44%; }
   .edition-line > span:last-child { text-align: right; }
-  .hero-inner { padding-block: 290px 62px; }
+  .hero-inner { padding: 290px var(--pad) 62px; }
+  .hero h1 { max-width: 100%; line-height: .9; }
   .archive { padding-block: 18px 26px; }
   .section-heading { align-items: flex-end; gap: 10px; }
   .section-heading h2 { font-size: clamp(2.1rem, 7vw, 2.65rem); }
@@ -1517,6 +1518,7 @@ dialog select {background:#050608;color:#f7f8f0;border-color:#7aaace}
   .chapter-visual { aspect-ratio: 1.45; }
   .album-plate { padding: 5px; }
   .album-story h3 { margin-top: 12px; }
+  .chapter h2 { font-size: clamp(2rem, 8.5vw, 3.2rem); line-height: .98; max-width: 100%; }
   footer { padding-block: 22px; }
   #room[open] {
     grid-template-columns: minmax(0, 1fr);
@@ -1544,8 +1546,15 @@ dialog select {background:#050608;color:#f7f8f0;border-color:#7aaace}
   .top-inner { gap: 7px 8px; }
   .top-inner nav { gap: 15px; }
   .top-inner .room-button { gap: 6px; padding: 7px 8px; font-size: .68rem; }
-  .hero-inner { padding-block: 265px 58px; }
-  h1 { font-size: clamp(3.65rem, 15vw, 4.8rem); }
+  .hero-inner { padding: 250px var(--pad) 56px; }
+  h1 {
+    max-width: 100%;
+    margin: 9px 0 14px;
+    font-size: clamp(2.65rem, 11.8vw, 4.4rem);
+    line-height: .9;
+    letter-spacing: -.07em;
+  }
+  .section-heading h2 { font-size: clamp(1.85rem, 7vw, 2.35rem); }
   .hero-actions { gap: 8px; }
   .primary, .outline { padding: 9px 10px; font-size: .72rem; }
   .filterbar { overflow-x: auto; padding-bottom: 3px; }
