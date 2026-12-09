@@ -30,13 +30,25 @@ const motionObserver = new IntersectionObserver((entries) => {
   for (const entry of entries) {
     const video = entry.target.querySelector(".album-motion");
     if (!video) continue;
-    if (entry.isIntersecting && !prefersReducedMotion.matches) {
-      video.play().catch(() => {});
-    } else {
-      video.pause();
-    }
+    if (!entry.isIntersecting) video.pause();
   }
 }, { rootMargin: "80px 0px", threshold: 0.02 });
+
+function bindAlbumMotion(surface) {
+  const video = surface.querySelector(".album-motion");
+  if (!video) return;
+  const hoverTarget = surface.closest(".card") ?? surface;
+  const start = () => {
+    if (!prefersReducedMotion.matches) video.play().catch(() => {});
+  };
+  const stop = () => video.pause();
+  hoverTarget.addEventListener("pointerenter", start);
+  hoverTarget.addEventListener("pointerleave", stop);
+  hoverTarget.addEventListener("focusin", start);
+  hoverTarget.addEventListener("focusout", (event) => {
+    if (!hoverTarget.contains(event.relatedTarget)) stop();
+  });
+}
 
 function songRows(album) {
   return album.songs
@@ -106,9 +118,10 @@ function showCollection(kind) {
   listenObserver.disconnect();
   motionObserver.disconnect();
   chapters.innerHTML = records.map(chapter).join("");
-  document.querySelectorAll(".sleeve-surface").forEach((surface) =>
-    motionObserver.observe(surface),
-  );
+  document.querySelectorAll(".sleeve-surface").forEach((surface) => {
+    motionObserver.observe(surface);
+    bindAlbumMotion(surface);
+  });
   chapters
     .querySelectorAll(".chapter")
     .forEach((section) => listenObserver.observe(section));

@@ -555,19 +555,6 @@ h2 span {
   transform: translateY(160%);
   transition: transform 0.3s ease;
 }
-.sleeve-surface::before {
-  content: "";
-  position: absolute;
-  inset: -30%;
-  z-index: -1;
-  animation: var(--motion) 8s ease-in-out infinite alternate;
-  animation-play-state: paused;
-  opacity: 0.75;
-}
-.in-view .sleeve-surface::before,
-.card:is(:hover, :focus-visible) .sleeve-surface::before {
-  animation-play-state: running;
-}
 .card:is(:hover, :focus-visible) {
   transform: translateY(-4px) rotate(-0.65deg);
   box-shadow: 4px 7px 0 #0b0805;
@@ -1055,183 +1042,6 @@ dialog select {
     transform: none;
   }
 }
-/* Each sleeve has a moving backdrop drawn from its visual motifs. */
-.album-adrenaline .sleeve-surface::before {
-  background: repeating-linear-gradient(65deg, #723c27 0 2px, #221d17 2px 18px);
-  --motion: feedback;
-}
-.album-around-the-fur .sleeve-surface::before {
-  background: repeating-radial-gradient(
-    ellipse at 42% 75%,
-    #532315,
-    #aa5d3c 2%,
-    #2f1c1a 5%
-  );
-  --motion: ripple;
-}
-.album-white-pony .sleeve-surface::before {
-  background: linear-gradient(
-    130deg,
-    #262722 35%,
-    #a6a89f 48%,
-    #353731 53%,
-    #252622 57%
-  );
-  --motion: sweep;
-}
-.album-deftones .sleeve-surface::before {
-  background:
-    radial-gradient(ellipse at 30% 45%, #bd4055, transparent 32%),
-    radial-gradient(ellipse at 65% 65%, #485d81, transparent 38%);
-  --motion: bloom;
-}
-.album-saturday-night-wrist .sleeve-surface::before {
-  background: conic-gradient(
-    from 35deg at 70% 30%,
-    #23362f,
-    #9fa99a,
-    #18241c,
-    #46594c,
-    #23362f
-  );
-  --motion: drift;
-}
-.album-diamond-eyes .sleeve-surface::before {
-  background: repeating-conic-gradient(
-    from 70deg at 30% 80%,
-    #131b28 0 14deg,
-    #38587a 18deg,
-    #151e2b 22deg
-  );
-  --motion: wings;
-}
-.album-koi-no-yokan .sleeve-surface::before {
-  background: repeating-linear-gradient(
-    90deg,
-    #151214 0 6%,
-    #6b4635 6.4%,
-    #25171e 7%,
-    #875c4c 7.6%,
-    #161216 8%
-  );
-  --motion: hall;
-}
-.album-gore .sleeve-surface::before {
-  background:
-    radial-gradient(ellipse at 30% 78%, #ffb3b7, transparent 33%),
-    linear-gradient(135deg, #88acbf, #d39698 54%, #69555d);
-  --motion: flock;
-}
-.album-ohms .sleeve-surface::before {
-  background:
-    radial-gradient(circle, #aaaea2 19%, transparent 23%) 0 0/11px 11px,
-    #171915;
-  --motion: pixels;
-}
-.album-private-music .sleeve-surface::before {
-  background: repeating-radial-gradient(
-    ellipse at 50% 120%,
-    #5d872d 0 3%,
-    #1b341c 4% 7%,
-    #8aa547 8%
-  );
-  --motion: coil;
-}
-.album-b-sides-and-rarities .sleeve-surface::before {
-  background: repeating-linear-gradient(
-    0deg,
-    #24413e 0 5px,
-    #48645a 6px,
-    #192927 8px
-  );
-  --motion: tape;
-}
-.album-covers .sleeve-surface::before {
-  background: repeating-conic-gradient(
-    from 15deg,
-    #744b23 0deg 11deg,
-    #ac864e 12deg,
-    #362b22 15deg 26deg
-  );
-  --motion: turn;
-}
-.album-black-stallion .sleeve-surface::before {
-  background: linear-gradient(
-    45deg,
-    transparent 36%,
-    #8b8e85 44%,
-    #292b29 47%,
-    #62645b 52%,
-    transparent 60%
-  );
-  --motion: ghost;
-}
-@keyframes feedback {
-  to {
-    transform: translate(10px, -8px) skewY(1deg);
-  }
-}
-@keyframes ripple {
-  to {
-    transform: scale(1.22);
-  }
-}
-@keyframes sweep {
-  to {
-    transform: translateX(16%);
-  }
-}
-@keyframes bloom {
-  to {
-    transform: scale(1.2) rotate(15deg);
-  }
-}
-@keyframes drift {
-  to {
-    transform: translate(8%, 6%) rotate(-5deg);
-  }
-}
-@keyframes wings {
-  to {
-    transform: rotate(-12deg) scale(1.12);
-  }
-}
-@keyframes hall {
-  to {
-    transform: perspective(700px) rotateY(23deg);
-  }
-}
-@keyframes flock {
-  to {
-    transform: translate(12%, -11%);
-  }
-}
-@keyframes pixels {
-  to {
-    background-position: 22px 11px;
-  }
-}
-@keyframes coil {
-  to {
-    transform: rotate(9deg) scale(1.08, 1.2);
-  }
-}
-@keyframes tape {
-  to {
-    background-position: 0 32px;
-  }
-}
-@keyframes turn {
-  to {
-    transform: rotate(23deg);
-  }
-}
-@keyframes ghost {
-  to {
-    transform: translateX(-14%) skew(-12deg);
-  }
-}
-
 /* Blue black listening room palette */
 :root {
   color-scheme: dark;
@@ -1565,7 +1375,7 @@ dialog select {background:#050608;color:#f7f8f0;border-color:#7aaace}
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: .3;
+  opacity: 0;
   filter: var(--motion-grade, saturate(.9) contrast(1.2) brightness(.68));
   mix-blend-mode: screen;
   pointer-events: none;
@@ -1577,7 +1387,7 @@ dialog select {background:#050608;color:#f7f8f0;border-color:#7aaace}
   z-index: 1;
   inset: 0;
   background: var(--motion-tint, #355872);
-  opacity: .42;
+  opacity: 0;
   mix-blend-mode: color;
   pointer-events: none;
   transition: opacity .4s ease;
@@ -1587,12 +1397,12 @@ dialog select {background:#050608;color:#f7f8f0;border-color:#7aaace}
 .chapter-visual img { z-index: 2; position: relative; }
 .card-tab { z-index: 3; }
 .card:is(:hover, :focus-visible) .album-motion,
-.chapter.in-view .album-motion { opacity: .72; }
+.chapter-visual:hover .album-motion { opacity: .72; }
 .card:is(:hover, :focus-visible) .sleeve-surface::after,
-.chapter.in-view .sleeve-surface::after { opacity: .62; }
+.chapter-visual:hover::after { opacity: .62; }
 
-.album-adrenaline .sleeve-surface { --motion-tint:#e87f24; --motion-grade:sepia(.75) saturate(1.7) contrast(1.25) brightness(.62); }
-.album-around-the-fur .sleeve-surface { --motion-tint:#ad5131; --motion-grade:sepia(.58) saturate(1.6) contrast(1.25) brightness(.65); }
+.album-adrenaline .sleeve-surface { --motion-tint:#42d6cf; --motion-grade:hue-rotate(155deg) saturate(1.55) contrast(1.25) brightness(.68); }
+.album-around-the-fur .sleeve-surface { --motion-tint:#9cd5ff; --motion-grade:hue-rotate(185deg) saturate(1.2) contrast(1.2) brightness(.72); }
 .album-white-pony .sleeve-surface { --motion-tint:#b8c9d0; --motion-grade:grayscale(1) contrast(1.35) brightness(.72); }
 .album-deftones .sleeve-surface { --motion-tint:#b94b68; --motion-grade:sepia(.2) hue-rotate(310deg) saturate(1.45) contrast(1.2) brightness(.68); }
 .album-saturday-night-wrist .sleeve-surface { --motion-tint:#84927b; --motion-grade:hue-rotate(95deg) saturate(.82) contrast(1.25) brightness(.7); }
