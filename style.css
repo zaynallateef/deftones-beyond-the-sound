@@ -1418,3 +1418,161 @@ dialog select {background:#050608;color:#f7f8f0;border-color:#7aaace}
 @media (prefers-reduced-motion: reduce) {
   .sleeve-surface .album-motion { display:none; }
 }
+
+/* Roomy desktop listening room with a compact single-column fallback. */
+#room[open] {
+  display: grid;
+  grid-template-columns: minmax(240px, .82fr) minmax(340px, 1.18fr);
+  gap: 12px clamp(28px, 4.5vw, 56px);
+  align-items: start;
+  width: min(920px, calc(100vw - 64px));
+  max-height: min(84dvh, 780px);
+  padding: clamp(30px, 4vw, 48px);
+}
+#room > .eyebrow,
+#room > h2 { grid-column: 1 / -1; }
+#room > .eyebrow { margin: 2px 44px 0 0; }
+#room > h2 { margin: 0 0 4px; font-size: clamp(3rem, 5vw, 4.8rem); }
+#room .room-selection { grid-column: 1; grid-row: 3; min-width: 0; }
+#room #room-tracks {
+  grid-column: 2;
+  grid-row: 3;
+  min-width: 0;
+  padding-left: clamp(20px, 3vw, 38px);
+  border-left: 1px solid #355872;
+}
+#room .room-selection > label { display: block; color: #9cd5ff; }
+#room select { margin: 8px 0 0; padding: 12px 14px; }
+.room-summary {
+  display: grid;
+  grid-template-columns: 86px minmax(0, 1fr);
+  align-items: center;
+  gap: 13px;
+  margin-top: 16px;
+  padding: 10px;
+  border: 1px solid #355872;
+  background: #0a0d11;
+}
+.room-summary img { display: block; width: 86px; height: 86px; object-fit: cover; }
+.room-summary div { display: grid; gap: 4px; min-width: 0; }
+.room-summary .meta { color: #9cd5ff; font-size: .66rem; }
+.room-summary strong { font: bold 1.5rem/1.05 var(--serif); }
+.room-summary small { color: #7aaace; font: .68rem/1.4 var(--mono); }
+.room-list-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 0 0 11px;
+  border-bottom: 1px solid #355872;
+}
+.room-list-head .eyebrow { color: #9cd5ff; font-size: .68rem; }
+.room-list-head .meta { color: #7aaace; font-size: .68rem; white-space: nowrap; }
+#room #room-tracks .song { padding: 13px 8px; }
+#room #room-tracks .song:hover { background: #35587230; color: #9cd5ff; }
+#room #room-tracks .external { display: inline-block; margin-top: 15px; color: #9cd5ff; }
+
+/* Adaptive spacing and a two-row compact header on phones. */
+@media (min-width: 1400px) {
+  .archive { padding-block: 30px 46px; }
+  .chapter { padding-block: clamp(56px, 5vw, 92px); }
+}
+@media (max-width: 920px) {
+  :root { --pad: clamp(18px, 4vw, 36px); }
+  .shelf { grid-auto-columns: calc((100% - 2 * 14px) / 3); gap: 14px; }
+  .chapter-inner { gap: clamp(22px, 4vw, 34px); }
+  #room[open] { width: min(760px, calc(100vw - 40px)); }
+}
+@media (max-width: 760px) {
+  :root { --pad: clamp(14px, 4vw, 20px); }
+  .top-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "brand room" "nav nav";
+    min-height: 0;
+    gap: 8px 12px;
+    padding-block: 10px;
+  }
+  .top-inner > .brand { grid-area: brand; font-size: clamp(2rem, 8vw, 2.6rem); }
+  .top-inner .masthead-sub { display: none; }
+  .top-inner nav {
+    grid-area: nav;
+    margin: 0;
+    gap: 20px;
+    padding-top: 8px;
+    border-top: 1px solid #355872;
+    font-size: .94rem;
+  }
+  .top-inner .room-button { grid-area: room; padding: 8px 10px; white-space: nowrap; }
+  .edition-line { gap: 12px; padding-block: 9px; }
+  .edition-line > span:first-child { max-width: 44%; }
+  .edition-line > span:last-child { text-align: right; }
+  .hero-inner { padding-block: 290px 62px; }
+  .archive { padding-block: 18px 26px; }
+  .section-heading { align-items: flex-end; gap: 10px; }
+  .section-heading h2 { font-size: clamp(2.1rem, 7vw, 2.65rem); }
+  .shelf { grid-auto-columns: minmax(0, 44%); gap: 11px; padding-inline: 2px; }
+  .chapter { padding-block: clamp(30px, 7vw, 46px); }
+  .chapter-inner { gap: 20px; }
+  .chapter-visual { aspect-ratio: 1.45; }
+  .album-plate { padding: 5px; }
+  .album-story h3 { margin-top: 12px; }
+  footer { padding-block: 22px; }
+  #room[open] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+    width: min(620px, calc(100vw - 28px));
+    max-height: calc(100dvh - 24px);
+    padding: 24px 20px 20px;
+  }
+  #room > .eyebrow,
+  #room > h2,
+  #room .room-selection,
+  #room #room-tracks { grid-column: 1; grid-row: auto; }
+  #room > h2 { font-size: clamp(2.6rem, 10vw, 3.4rem); }
+  #room #room-tracks {
+    border-left: 0;
+    border-top: 1px solid #355872;
+    margin-top: 7px;
+    padding: 15px 0 0;
+  }
+  .room-summary { grid-template-columns: 72px minmax(0, 1fr); margin-top: 12px; }
+  .room-summary img { width: 72px; height: 72px; }
+  .dock-inner { padding-inline: 8px; }
+}
+@media (max-width: 520px) {
+  .top-inner { gap: 7px 8px; }
+  .top-inner nav { gap: 15px; }
+  .top-inner .room-button { gap: 6px; padding: 7px 8px; font-size: .68rem; }
+  .hero-inner { padding-block: 265px 58px; }
+  h1 { font-size: clamp(3.65rem, 15vw, 4.8rem); }
+  .hero-actions { gap: 8px; }
+  .primary, .outline { padding: 9px 10px; font-size: .72rem; }
+  .filterbar { overflow-x: auto; padding-bottom: 3px; }
+  .filter { white-space: nowrap; font-size: .72rem; }
+  .shelf { grid-auto-columns: 52%; gap: 10px; }
+  .card-label { flex-wrap: wrap; }
+  .chapter-visual img { width: 58%; }
+  .album-plate figcaption { flex-wrap: wrap; font-size: .67rem; }
+  .dock-inner {
+    grid-template-columns: 46px minmax(60px, 1fr) 27px 32px 27px 27px;
+    grid-template-rows: 38px 24px;
+    gap: 4px;
+    padding: 6px;
+    min-height: 76px;
+  }
+  #dock-cover { width: 42px; height: 42px; grid-column: 1; grid-row: 1; }
+  #dock .track-info { grid-column: 2; grid-row: 1; }
+  #dock .track-info strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; }
+  #dock .track-info small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10px; }
+  #dock #previous-song { grid-column: 3; grid-row: 1; }
+  #dock #play { grid-column: 4; grid-row: 1; }
+  #dock #next-song { grid-column: 5; grid-row: 1; }
+  #dock #stop { grid-column: 6; grid-row: 1; }
+  #dock #elapsed { grid-column: 1; grid-row: 2; font-size: 10px; }
+  #dock .dock-inner input { grid-column: 2 / 5; grid-row: 2; width: 100%; }
+  #dock .external { grid-column: 5 / 7; grid-row: 2; font-size: 9px; }
+  #room[open] { padding-inline: 16px; }
+  #room #room-tracks .song { gap: 8px; padding: 11px 2px; font-size: .9rem; }
+  .room-list-head .eyebrow { font-size: .61rem; }
+}

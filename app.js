@@ -214,7 +214,9 @@ function stepTrack(direction) {
 
 function roomTracks() {
   const album = albums.find((record) => record.slug === chooser.value);
+  find("#room-summary").innerHTML = `<img src="${album.cover}" alt="${album.title} cover" width="96" height="96"><div><span class="meta">${album.kind} · ${album.year}</span><strong>${album.title}</strong><small>${album.songs.length} song previews</small></div>`;
   find("#room-tracks").innerHTML =
+    `<div class="room-list-head"><span class="eyebrow"><span class="rule"></span>ON THE TURNTABLE</span><span class="meta">${String(album.songs.length).padStart(2, "0")} TRACKS</span></div>` +
     songRows(album) +
     `<a class="external" href="${album.appleUrl}" target="_blank" rel="noreferrer">Full album on Apple Music ↗</a>`;
   updatePlaying();

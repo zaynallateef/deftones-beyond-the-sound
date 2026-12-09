@@ -156,13 +156,16 @@
         >Official Deftones website ↗</a
       >
     </dialog>
-    <dialog id="room">
+    <dialog id="room" aria-labelledby="room-title">
       <button class="close" aria-label="Close listening room">×</button>
       <div class="eyebrow"><span class="rule"></span>AUDIO PLAYER</div>
-      <h2>Listening room<span>.</span></h2>
-      <label class="meta" for="room-album">CHOOSE A RELEASE</label
-      ><select id="room-album"></select>
-      <div id="room-tracks"></div>
+      <h2 id="room-title">Listening room</h2>
+      <section class="room-selection" aria-label="Selected release">
+        <label class="meta" for="room-album">CHOOSE A RELEASE</label>
+        <select id="room-album"></select>
+        <div id="room-summary" class="room-summary" aria-live="polite"></div>
+      </section>
+      <div id="room-tracks" aria-live="polite"></div>
     </dialog>
     <aside id="dock" hidden aria-label="Song preview player">
       <div class="dock-inner">
